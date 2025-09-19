@@ -31,7 +31,7 @@ class ProfileController extends Controller
             'videos_watched' => $user->videoViews()->count(),
             'watch_time' => $user->videoViews()->sum('watch_time'),
             'comments_made' => $user->comments()->count(),
-            'days_as_member' => $user->created_at->diffInDays(now()),
+            'days_as_member' => (int) floor($user->created_at->diffInDays(now())), // Corrigido: converter para inteiro
         ];
 
         // Últimas atividades

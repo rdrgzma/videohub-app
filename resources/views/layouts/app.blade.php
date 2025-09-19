@@ -70,7 +70,7 @@
                 <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
                     <i class="fas fa-play-circle text-white text-xl"></i>
                 </div>
-                <a href="{{ route('home') }}" class="text-2xl font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
+                <a href="{{ route('home') }}" class="text-2xl text-white font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
                     VideoHub
                 </a>
             </div>

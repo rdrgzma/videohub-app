@@ -64,6 +64,7 @@ class UserResource extends Resource
 
                         Forms\Components\DateTimePicker::make('plan_expires_at')
                             ->label('Plano Expira em')
+                            ->displayFormat('d/m/Y')
                             ->native(false),
 
                         Forms\Components\Toggle::make('is_admin')
@@ -77,12 +78,9 @@ class UserResource extends Resource
 
                 Forms\Components\Section::make('Datas')
                     ->schema([
-                        Forms\Components\DateTimePicker::make('email_verified_at')
-                            ->label('E-mail Verificado em')
-                            ->native(false),
-
                         Forms\Components\DateTimePicker::make('last_activity_at')
                             ->label('Última Atividade')
+                            ->displayFormat('d/m/Y H:i')
                             ->native(false)
                             ->disabled(),
                     ])
@@ -136,7 +134,7 @@ class UserResource extends Resource
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Cadastrado em')
-                    ->dateTime('d/m/Y H:i')
+                    ->dateTime('d/m/Y')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
@@ -276,7 +274,7 @@ class UserResource extends Resource
         return [
             'index' => Pages\ListUsers::route('/'),
             'create' => Pages\CreateUser::route('/create'),
-           // 'view' => Pages\ViewUser::route('/{record}'),
+           'view' => Pages\ViewUser::route('/{record}'),
             'edit' => Pages\EditUser::route('/{record}/edit'),
         ];
     }

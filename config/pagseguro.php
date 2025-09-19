@@ -1,5 +1,3 @@
-// Crie o arquivo: config/pagseguro.php
-
 <?php
 
 return [

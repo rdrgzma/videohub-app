@@ -31,20 +31,20 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Violet,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                Dashboard::class,
+              //  Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
-                Widgets\AccountWidget::class,
+               // Widgets\AccountWidget::class,
                // Widgets\FilamentInfoWidget::class,
-                UserChart::class,
+             //   UserChart::class,
                 //Widgets\LatestUsers::class,
-                StatsOverview::class,
+             //   StatsOverview::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -57,6 +57,8 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
+            ->sidebarCollapsibleOnDesktop()
+            ->collapsibleNavigationGroups()
             ->authMiddleware([
                 Authenticate::class,
             ]);
